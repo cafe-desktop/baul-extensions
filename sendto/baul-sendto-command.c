@@ -645,7 +645,7 @@ baul_sendto_plugin_dir_process (const char *plugindir)
 				char *module_path;
 
 				p = g_new0(NstPlugin, 1);
-				module_path = g_module_build_path (plugindir, item);
+				module_path = g_build_filename (plugindir, item, NULL);
 				p->module = g_module_open (module_path, 0);
 			        if (!p->module) {
                 			g_warning ("error opening %s: %s", module_path, g_module_error ());
